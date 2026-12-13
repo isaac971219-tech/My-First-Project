@@ -4,7 +4,7 @@ Landing page de **Isaac Vergara Mejia** (Fitness Coach & Wellness Expert, Hambur
 
 ## Estructura
 
-- `index.html` — página única (HTML + CSS + JS inline, sin build ni dependencias). Secciones: hero, about, services, results, pricing (booking).
+- `index.html` — página única (HTML + CSS + JS inline, sin build ni dependencias). Secciones: hero, about, services, results, clients, plans (planes por objetivo + reservar llamada de 30 min), CTA final.
 - `Isaac GYM.jpeg`, `Isaacweb.jpeg` — fotos de perfil (no referenciadas actualmente en `index.html`).
 - `Back David laid.jpg` — foto de fondo full-bleed de la sección "About".
 - `gym photo.jpg`, `brutalismus gym 1.jpg`, `brutalismus gym 2.jpg` — posters/fallback de los video-cards (hero, about, results respectivamente).
@@ -51,11 +51,17 @@ Cada capa cubre ~44% del alto total, con un solapamiento generoso (~16%) entre c
 
 Mismo filtro `saturate(0.6) contrast(1.05) brightness(0.85)` que el resto del sitio.
 
-## Pagos
+## Planes y reservas (sin precios)
 
-Botón "Book Session · €50" enlaza a un **Stripe Payment Link** (modo test/sandbox) — no requiere backend ni API keys en el código. Antes de producción, reemplazar por un Payment Link en modo Live desde el Stripe Dashboard.
+Desde dic 2026 la página **no muestra precios ni cobra con Stripe** (decisión del usuario). La sección `#plans` ("Choose your goal") tiene 6 planes por objetivo, cada uno con botón "Book a 30-min call":
 
-**Regla:** nunca modificar el botón de pago de Stripe (`#btn-book`, `#btn-book-hero`, su `href`, texto, precio o comportamiento) sin preguntar primero al usuario y esperar confirmación explícita antes de aplicar el cambio.
+- **Fat Loss** (bajar de peso, marcado "Most chosen") · **Mass** (subir de peso y ganar músculo) · **Get Strong** (fuerza) · **Shred** (estar rayado / definición) · **Functional** (movilidad y funcionalidad) · **Fit Nutrition** (mejorar la dieta y hábitos).
+
+Todos los botones de reserva (nav, hero, planes, CTA final) llevan el atributo `data-meet="<plan>"`. Un script al inicio del `<script>` les pone el `href`:
+- Si `MEETING_URL` (constante en el JS) tiene un link de Calendly / Google Calendar / Cal.com, todos abren ese link.
+- Si está vacío (estado actual), abren un email a `MEETING_EMAIL` con asunto "30-min call - <plan>".
+
+**Regla:** no volver a añadir precios ni botones de pago sin preguntar primero al usuario.
 
 ## Repositorio
 
