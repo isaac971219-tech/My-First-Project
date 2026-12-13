@@ -59,7 +59,8 @@ Desde dic 2026 la página **no muestra precios ni cobra con Stripe** (decisión 
 
 Todos los botones de reserva (nav, hero, planes, CTA final) llevan el atributo `data-meet="<plan>"`. Un script al inicio del `<script>` les pone el `href`:
 - Si `MEETING_URL` (constante en el JS) tiene un link de Calendly / Google Calendar / Cal.com, todos abren ese link.
-- Si está vacío (estado actual), abren un email a `MEETING_EMAIL` con asunto "30-min call - <plan>".
+- Si está vacío, abren un email a `MEETING_EMAIL` con asunto "30-min call - <plan>".
+- Estado actual: `MEETING_URL = 'https://calendly.com/isaac971219/30min'` (Calendly, 30 min, Google Meet).
 
 **Regla:** no volver a añadir precios ni botones de pago sin preguntar primero al usuario.
 
