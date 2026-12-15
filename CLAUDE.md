@@ -57,12 +57,28 @@ Desde dic 2026 la página **no muestra precios ni cobra con Stripe** (decisión 
 
 - **Fat Loss** (bajar de peso, marcado "Most chosen") · **Mass** (subir de peso y ganar músculo) · **Get Strong** (fuerza) · **Shred** (estar rayado / definición) · **Functional** (movilidad y funcionalidad) · **Fit Nutrition** (mejorar la dieta y hábitos).
 
-Todos los botones de reserva (nav, hero, planes, CTA final) llevan el atributo `data-meet="<plan>"`. Un script al inicio del `<script>` les pone el `href`:
+Los botones de las tarjetas de `#plans` ("See the plan & book", clave i18n `plan.view`) **no** reservan directamente: llevan a la página de su plan en `planes/` (ver abajo).
+
+Los demás botones de reserva (nav, hero, CTA final, y los de las páginas de planes) llevan el atributo `data-meet="<plan>"`. Un script al inicio del `<script>` les pone el `href`:
 - Si `MEETING_URL` (constante en el JS) tiene un link de Calendly / Google Calendar / Cal.com, todos abren ese link.
 - Si está vacío, abren un email a `MEETING_EMAIL` con asunto "30-min call - <plan>".
 - Estado actual: `MEETING_URL = 'https://calendly.com/isaac971219/30min'` (Calendly, 30 min, Google Meet).
 
 **Regla:** no volver a añadir precios ni botones de pago sin preguntar primero al usuario.
+
+## Páginas de planes (`planes/`)
+
+Una página por plan: `fat-loss.html`, `mass.html`, `get-strong.html`, `shred.html`, `functional.html`, `fit-nutrition.html`. Mismo estilo que la landing (Anton + Inter, acento `#B08D57`, fondos oscuros, `.video-card`), con estilos compartidos en `planes/plan.css` y JS compartido en `planes/plan.js` (traducciones ES/DE de todas las páginas en un único `I18N`, misma clave `localStorage` `isaac-lang` que la landing; reservas `data-meet`; videos con IntersectionObserver y parallax).
+
+Cada página: hero con video/foto propio → "What's included" → muestra de la semana 1 → bloque **bloqueado** (semanas 2–12, nutrición, biblioteca de videos, difuminado con "Full access for members") → Calendly integrado inline + botón de respaldo → fila "Other plans". Sin precios. Los textos de ejercicios son un borrador pendiente de revisar por Isaac.
+
+**Paleta por plan** (metálicos apagados sobre casi negro, definidos en `plan.css` con `body[data-plan="…"]` → `--accent`, `--accent-light`, `--accent-dark`, `--bg`…): Fat Loss cobre `#B4704A` · Mass granate `#A0524F` · Get Strong acero `#7F93A6` · Shred titanio `#A9ADB3` · Functional pátina `#6E9A8C` · Fit Nutrition latón `#A79B5E`. Botones y título del hero con degradado metálico. En la landing, cada tarjeta de `#plans` lleva la clase `pc-<plan>` y al pasar el cursor toma el color de su plan. Calendly usa el mismo color (`primary_color`).
+
+**Medios por plan:** cada tarjeta del hero lleva un clip propio de Isaac en `videos/plan-<plan>.mp4` (H.264 720×1280, ~10 s, fast-start, recortado con `avconvert`) con su póster `videos/plan-<plan>.jpg`: Fat Loss → corriendo de noche en pista · Get Strong → sentadilla con barra · Mass → press inclinado con mancuernas · Shred → espalda sin camisa posando en el vestidor · Functional → sentadilla búlgara (tijeras) con mancuernas · Fit Nutrition → foto de Unsplash (no hay video de comida). Los originales en bruto (23 videos de iCloud, ~950 MB) están en `videos-originales/` y **no se suben a git** (`.gitignore`). Los fondos del hero, de "Plan preview" y de la reserva son fotos de Pexels por plan, acreditadas en `planes/CREDITOS.md`. **No usar imágenes de Pinterest** (no tienen licencia de uso).
+
+## Agentes
+
+Los subagentes del proyecto viven en `.claude/agents/` (excluido de git): investigador, redactor, revisor, entrenador, nutricionista, disenador-web y editor-video.
 
 ## Repositorio
 

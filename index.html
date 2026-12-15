@@ -36,6 +36,19 @@ html{scroll-behavior:smooth}
 .hv14:hover{background:rgba(255,255,255,0.08) !important;border-color:#fff !important}
 .hv15:hover{color:#fff !important}
 .hv16:hover{border-color:#B08D57 !important;transform:translateY(-4px) !important}
+/* Color de selección por plan (metálicos apagados, mismos que sus páginas en planes/) */
+.pc-fat-loss:hover{border-color:#B4704A !important;box-shadow:0 0 0 1px #B4704A,0 24px 60px -18px rgba(180,112,74,0.45) !important}
+.pc-fat-loss:hover a[href^="planes/"]{border-color:#B4704A !important}
+.pc-mass:hover{border-color:#A0524F !important;box-shadow:0 0 0 1px #A0524F,0 24px 60px -18px rgba(160,82,79,0.45) !important}
+.pc-mass:hover a[href^="planes/"]{border-color:#A0524F !important}
+.pc-get-strong:hover{border-color:#7F93A6 !important;box-shadow:0 0 0 1px #7F93A6,0 24px 60px -18px rgba(127,147,166,0.45) !important}
+.pc-get-strong:hover a[href^="planes/"]{border-color:#7F93A6 !important}
+.pc-shred:hover{border-color:#A9ADB3 !important;box-shadow:0 0 0 1px #A9ADB3,0 24px 60px -18px rgba(169,173,179,0.45) !important}
+.pc-shred:hover a[href^="planes/"]{border-color:#A9ADB3 !important}
+.pc-functional:hover{border-color:#6E9A8C !important;box-shadow:0 0 0 1px #6E9A8C,0 24px 60px -18px rgba(110,154,140,0.45) !important}
+.pc-functional:hover a[href^="planes/"]{border-color:#6E9A8C !important}
+.pc-fit-nutrition:hover{border-color:#A79B5E !important;box-shadow:0 0 0 1px #A79B5E,0 24px 60px -18px rgba(167,155,94,0.45) !important}
+.pc-fit-nutrition:hover a[href^="planes/"]{border-color:#A79B5E !important}
 @media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1 !important;transform:none !important}}
 </style>
 </head>
@@ -225,7 +238,7 @@ html{scroll-behavior:smooth}
       <h2 data-i18n="plans.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:0.95;text-transform:uppercase;margin:0;max-width:20ch;text-wrap:balance">Choose your goal.</h2>
       <p data-i18n="plans.lead" style="margin:1.5rem 0 3rem;font-size:1rem;line-height:1.7;color:#a8a8a8;max-width:36rem">Every plan is 100% personalized. Pick your goal and book a 30-minute call: we look at where you are today and build your plan together. In person in Hamburg or online worldwide.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;align-items:stretch">
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid #B08D57;border-radius:18px;background:#1a1a1a;position:relative;box-shadow:0 20px 60px rgba(176,141,87,0.08);transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-fat-loss" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid #B08D57;border-radius:18px;background:#1a1a1a;position:relative;box-shadow:0 20px 60px rgba(176,141,87,0.08);transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="plan.badge" style="position:absolute;top:-11px;left:2.25rem;background:#B08D57;color:#141414;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.4em 0.9em;border-radius:999px">Most chosen</div>
           <div data-i18n="pl1.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#B08D57">Lose weight</div>
           <h3 data-i18n="pl1.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Fat Loss</h3>
@@ -235,9 +248,9 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl1.f2">Strength + conditioning mix</div>
             <div data-i18n="pl1.f3">Weekly progress tracking</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Fat Loss" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:#B08D57;color:#141414;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease" class="hv11">Book a 30-min call</a>
+          <a href="planes/fat-loss.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:#B08D57;color:#141414;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease" class="hv11">See the plan &amp; book</a>
         </div>
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-mass" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="pl2.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7d7d7d">Gain weight &amp; muscle</div>
           <h3 data-i18n="pl2.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Mass</h3>
           <p data-i18n="pl2.p" style="margin:1rem 0 0;font-size:0.95rem;line-height:1.65;color:#a8a8a8">For hardgainers who want to put on quality size, not just weight.</p>
@@ -246,9 +259,9 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl2.f2">High-calorie meal structure</div>
             <div data-i18n="pl2.f3">Monthly body measurements</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Mass" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">Book a 30-min call</a>
+          <a href="planes/mass.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">See the plan &amp; book</a>
         </div>
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-get-strong" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="pl3.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7d7d7d">Strength</div>
           <h3 data-i18n="pl3.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Get Strong</h3>
           <p data-i18n="pl3.p" style="margin:1rem 0 0;font-size:0.95rem;line-height:1.65;color:#a8a8a8">Build real strength on the big lifts and feel it in everything you do.</p>
@@ -257,9 +270,9 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl3.f2">Technique coaching</div>
             <div data-i18n="pl3.f3">Periodized program</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Get Strong" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">Book a 30-min call</a>
+          <a href="planes/get-strong.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">See the plan &amp; book</a>
         </div>
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-shred" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="pl4.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7d7d7d">Get shredded</div>
           <h3 data-i18n="pl4.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Shred</h3>
           <p data-i18n="pl4.p" style="margin:1rem 0 0;font-size:0.95rem;line-height:1.65;color:#a8a8a8">Bring out definition: visible abs, lean lines, a sharp physique.</p>
@@ -268,9 +281,9 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl4.f2">Muscle-preserving training</div>
             <div data-i18n="pl4.f3">Bi-weekly photo check-ins</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Shred" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">Book a 30-min call</a>
+          <a href="planes/shred.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">See the plan &amp; book</a>
         </div>
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-functional" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="pl5.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7d7d7d">Move better</div>
           <h3 data-i18n="pl5.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Functional</h3>
           <p data-i18n="pl5.p" style="margin:1rem 0 0;font-size:0.95rem;line-height:1.65;color:#a8a8a8">Mobility, core and everyday strength. Move freely and without pain.</p>
@@ -279,9 +292,9 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl5.f2">Full-body functional training</div>
             <div data-i18n="pl5.f3">Injury-prevention focus</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Functional" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">Book a 30-min call</a>
+          <a href="planes/functional.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">See the plan &amp; book</a>
         </div>
-        <div data-reveal="" class="hv16" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
+        <div data-reveal="" class="hv16 pc-fit-nutrition" style="display:flex;flex-direction:column;padding:2.25rem;border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:#1a1a1a;transition:border-color .25s ease,transform .25s ease">
           <div data-i18n="pl6.tag" style="font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7d7d7d">Eat better</div>
           <h3 data-i18n="pl6.title" style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,3.5vw,2.6rem);line-height:1;text-transform:uppercase;margin:1rem 0 0">Fit Nutrition</h3>
           <p data-i18n="pl6.p" style="margin:1rem 0 0;font-size:0.95rem;line-height:1.65;color:#a8a8a8">Fix your diet and habits: the foundation behind every result.</p>
@@ -290,7 +303,7 @@ html{scroll-behavior:smooth}
             <div data-i18n="pl6.f2">Simple recipes &amp; shopping lists</div>
             <div data-i18n="pl6.f3">Habit coaching &amp; accountability</div>
           </div>
-          <a href="mailto:isaac971219@gmail.com" data-meet="Fit Nutrition" data-i18n="plan.cta" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">Book a 30-min call</a>
+          <a href="planes/fit-nutrition.html" data-i18n="plan.view" style="margin-top:auto;text-align:center;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.95em 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,0.3);transition:background .2s ease,border-color .2s ease" class="hv10">See the plan &amp; book</a>
         </div>
       </div>
     </div>
@@ -342,7 +355,7 @@ const I18N = {
     't.name': 'Nombre del cliente', 't1.role': 'Entrenamiento personal · Hamburgo', 't2.role': 'Coaching online',
     'plans.eyebrow': 'Planes', 'plans.title': 'Elige tu objetivo.',
     'plans.lead': 'Cada plan es 100% personalizado. Elige tu objetivo y agenda una llamada de 30 minutos: vemos dónde estás hoy y construimos tu plan juntos. En persona en Hamburgo u online en todo el mundo.',
-    'plan.badge': 'Más elegido', 'plan.cta': 'Agenda una llamada de 30 min',
+    'plan.badge': 'Más elegido', 'plan.cta': 'Agenda una llamada de 30 min', 'plan.view': 'Ver el plan y reservar',
     'pl1.tag': 'Bajar de peso', 'pl1.title': 'Fat Loss', 'pl1.p': 'Pierde grasa sin perder músculo. Resultados sostenibles, sin dietas extremas.',
     'pl1.f1': 'Plan de nutrición con control de calorías', 'pl1.f2': 'Fuerza + cardio combinados', 'pl1.f3': 'Seguimiento semanal del progreso',
     'pl2.tag': 'Subir de peso y ganar músculo', 'pl2.title': 'Mass', 'pl2.p': 'Para quienes les cuesta ganar peso y quieren volumen de calidad, no solo kilos.',
@@ -384,7 +397,7 @@ const I18N = {
     't.name': 'Name des Kunden', 't1.role': 'Personal Training · Hamburg', 't2.role': 'Online-Coaching',
     'plans.eyebrow': 'Pläne', 'plans.title': 'Wähle dein Ziel.',
     'plans.lead': 'Jeder Plan ist 100% individuell. Wähle dein Ziel und buche ein 30-minütiges Gespräch: Wir schauen, wo du heute stehst, und erstellen deinen Plan gemeinsam. Vor Ort in Hamburg oder online weltweit.',
-    'plan.badge': 'Am häufigsten gewählt', 'plan.cta': '30-Min-Gespräch buchen',
+    'plan.badge': 'Am häufigsten gewählt', 'plan.cta': '30-Min-Gespräch buchen', 'plan.view': 'Plan ansehen & buchen',
     'pl1.tag': 'Abnehmen', 'pl1.title': 'Fat Loss', 'pl1.p': 'Körperfett verlieren, ohne Muskeln abzubauen. Nachhaltig, ohne Crash-Diäten.',
     'pl1.f1': 'Kalorienbewusster Ernährungsplan', 'pl1.f2': 'Mix aus Kraft und Kondition', 'pl1.f3': 'Wöchentliches Fortschritts-Tracking',
     'pl2.tag': 'Zunehmen & Muskeln aufbauen', 'pl2.title': 'Mass', 'pl2.p': 'Für Hardgainer, die hochwertige Masse aufbauen wollen, nicht nur Gewicht.',
