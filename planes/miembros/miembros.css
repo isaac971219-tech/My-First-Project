@@ -1,0 +1,96 @@
+/* Área de miembros (planes/miembros/*.html). Se carga después de ../plan.css. */
+.m-hero{padding-top:clamp(3rem,7vw,6rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+.m-badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0.45em 1.1em;margin-bottom:1.75rem}
+.m-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.m-stats{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.25rem}
+.m-stats div{padding:1rem 1.4rem;border:1px solid rgba(255,255,255,0.12);border-radius:14px;background:color-mix(in srgb,var(--bg) 75%,transparent);min-width:9rem}
+.m-stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.9rem;color:var(--accent-light)}
+.m-stats span{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#9a9a9a}
+.m-personal{margin-top:1.5rem;max-width:40rem;font-size:0.85rem;line-height:1.6;color:#8f8f8f}
+
+/* Selector de semanas por fases */
+.m-tabs{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.ph-name{font-size:0.78rem;font-weight:600;color:#cfcfcf;margin-bottom:0.6rem}
+.ph-name span{display:block;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.2rem}
+.ph-weeks{display:flex;gap:0.45rem;flex-wrap:wrap}
+.wk{width:2.8rem;height:2.8rem;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#cfcfcf;font-family:Anton,Impact,sans-serif;font-size:1.05rem;cursor:pointer;transition:all .2s ease}
+.wk:hover{border-color:var(--accent);color:#fff}
+.wk.full{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent-light)}
+.wk.on{background:linear-gradient(135deg,var(--accent-light),var(--accent) 50%,var(--accent-dark));border-color:transparent;color:#141414}
+
+.wk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.wk-prog{text-align:right}
+.wk-prog b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2.4rem;color:var(--accent-light)}
+.wk-prog span{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#8f8f8f}
+
+/* Días */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:1.5rem;margin-top:2.25rem}
+.day{border:1px solid rgba(255,255,255,0.12);border-radius:18px;background:var(--bg);padding:clamp(1.25rem,2.5vw,1.9rem);transition:border-color .25s ease}
+.day.is-done{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.day-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.day .h3{margin-top:0.5rem;font-size:clamp(1.35rem,2.2vw,1.75rem)}
+.day-note{margin:0.6rem 0 0;font-size:0.86rem;line-height:1.55;color:#9a9a9a}
+.chk{display:flex;align-items:center;gap:0.45rem;font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9a9a9a;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:var(--accent);width:1.05rem;height:1.05rem}
+.is-done .chk{color:var(--accent-light)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:1rem;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,0.06);padding:1rem 0;color:inherit;font-family:inherit;cursor:pointer}
+.items li:last-child .item{border-bottom:0;padding-bottom:0}
+.it-img{flex:0 0 88px;width:88px;height:66px;object-fit:cover;border-radius:10px;background:#2a2a2a;filter:saturate(0.85)}
+.it-body{display:flex;flex-direction:column;gap:0.3rem;min-width:0}
+.it-name{font-weight:600;font-size:0.98rem;color:#fff}
+.it-meta{font-size:0.8rem;color:#a8a8a8}
+.it-meta b{color:var(--accent-light);letter-spacing:0.04em}
+.it-note{font-size:0.84rem;line-height:1.5;color:#8f8f8f}
+.it-open{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .2s ease}
+.item:hover .it-name,.item:focus-visible .it-name{color:var(--accent-light)}
+.item:hover .it-open,.item:focus-visible .it-open{opacity:1}
+@media (hover:none){.it-open{opacity:1}}
+
+.noimg{display:flex;align-items:center;justify-content:center;text-align:center;padding:0.4rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 25%,#1a1a1a),#151515) !important;color:var(--accent-light);font-family:Anton,Impact,sans-serif;font-size:0.7rem;text-transform:uppercase;line-height:1.05;overflow:hidden}
+
+/* Biblioteca */
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:1.25rem;margin-top:2.5rem}
+.lib{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid rgba(255,255,255,0.12);border-radius:16px;background:var(--bg);overflow:hidden;color:inherit;font-family:inherit;cursor:pointer;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.lib:hover,.lib:focus-visible{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 14px 40px -12px var(--accent-glow)}
+.lib-imgs{position:relative;display:block;aspect-ratio:3/2;background:#2a2a2a}
+.lib-a,.lib-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.85);transition:opacity .35s ease}
+.lib-b{opacity:0}
+.lib:hover .lib-b,.lib:focus-visible .lib-b{opacity:1}
+.lib-a.noimg{font-size:1.2rem;padding:1rem}
+.lib-name{padding:1rem 1.1rem 0.25rem;font-family:Anton,Impact,sans-serif;font-size:1.15rem;text-transform:uppercase;line-height:1.05}
+.lib-mus{padding:0 1.1rem 1.1rem;font-size:0.78rem;color:#8f8f8f}
+
+/* Modal de técnica */
+.md{position:fixed;inset:0;z-index:100;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(0.75rem,3vw,2rem);background:rgba(8,8,8,0.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.md[hidden]{display:none}
+.md-box{position:relative;width:min(1100px,100%);max-height:92vh;overflow:auto;border:1px solid rgba(255,255,255,0.14);border-radius:20px;background:var(--bg-card);box-shadow:0 40px 120px rgba(0,0,0,0.6)}
+.md-close{position:absolute;top:0.9rem;right:0.9rem;z-index:3;width:2.6rem;height:2.6rem;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(20,20,20,0.85);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.md-close:hover{border-color:var(--accent);color:var(--accent-light)}
+.md-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0.6rem;padding:clamp(1rem,2.5vw,1.75rem) clamp(1rem,2.5vw,1.75rem) 0}
+.md-imgs figure{margin:0}
+.md-imgs figure.wide{grid-column:1/-1}
+.md-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#2a2a2a}
+.md-img.noimg{font-size:1.6rem}
+.md-imgs figcaption{margin-top:0.5rem;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+.md-text{padding:clamp(1.25rem,3vw,2.25rem)}
+.md-text .eyebrow{margin-bottom:0.9rem}
+.md-text .h2{font-size:clamp(1.9rem,4vw,3rem);max-width:none}
+.md-text h4{margin:1.75rem 0 0.6rem;font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-light)}
+.md-text ol,.md-text ul{margin:0;padding-left:1.25rem;color:#c4c4c4;font-size:0.95rem;line-height:1.7}
+.md-text li+li{margin-top:0.35rem}
+.md-text ul li::marker{color:var(--accent)}
+@media (max-width:560px){.it-img{flex-basis:72px;width:72px;height:56px}}
+
+/* Hábitos de la semana */
+.habits{margin-top:2rem;padding:1.25rem 1.5rem;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.habits .eyebrow{margin-bottom:0.75rem}
+.habits ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0.6rem 1.5rem}
+.habits li{position:relative;padding-left:1.1rem;font-size:0.92rem;line-height:1.55;color:#d0d0d0}
+.habits li::before{content:"";position:absolute;left:0;top:0.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* Ajustes móvil / tarjetas sin foto */
+.day-head{flex-wrap:wrap}
+.day-head>div{flex:1 1 220px;min-width:0}
+.md-img.noimg{display:flex;font-size:clamp(1.4rem,5vw,2.2rem);padding:1.5rem}
+.lib-a.noimg{display:flex}

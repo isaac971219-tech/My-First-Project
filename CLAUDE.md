@@ -76,6 +76,16 @@ Cada página: hero con video/foto propio → "What's included" → muestra de la
 
 **Medios por plan:** cada tarjeta del hero lleva un clip propio de Isaac en `videos/plan-<plan>.mp4` (H.264 720×1280, ~10 s, fast-start, recortado con `avconvert`) con su póster `videos/plan-<plan>.jpg`: Fat Loss → corriendo de noche en pista · Get Strong → sentadilla con barra · Mass → press inclinado con mancuernas · Shred → espalda sin camisa posando en el vestidor · Functional → sentadilla búlgara (tijeras) con mancuernas · Fit Nutrition → foto de Unsplash (no hay video de comida). Los originales en bruto (23 videos de iCloud, ~950 MB) están en `videos-originales/` y **no se suben a git** (`.gitignore`). Los fondos del hero, de "Plan preview" y de la reserva son fotos de Pexels por plan, acreditadas en `planes/CREDITOS.md`. **No usar imágenes de Pinterest** (no tienen licencia de uso).
 
+## Área de miembros (`planes/miembros/`)
+
+Una página por plan (`planes/miembros/<plan>.html`, `noindex`) con el programa de 12 semanas: selector de semanas por fases, días con ejercicios (series × reps, descanso, nota de intensidad), hábitos semanales, casilla "hecho" guardada en `localStorage`, y guía de cada ejercicio en un modal (foto de inicio/final, pasos, claves, errores comunes). EN/ES/DE.
+
+- Render: `miembros.js` + `miembros.css` (sobre `../plan.css` y `../plan.js`). Datos: `data/<plan>.js` → `window.PLAN_DATA` (escritos por los agentes entrenador/nutricionista y corregidos tras el revisor).
+- Fotos de ejercicios: **free-exercise-db** (dominio público), enlazadas vía jsDelivr por id (`img`); `img:null` = tarjeta sin foto (carrera, caminata, movilidad).
+- Español neutro (teléfono, banana, mantequilla de maní, sin "coger"); se habla de "Isaac", no "your coach".
+- Publicada desde dic 2026 (aprobado por Isaac), pero **sin enlace público**: solo se llega con la URL o por el botón de admin. No es una protección real (web estática, repo público); para clientes de pago hará falta un sistema de membresía. Videos de técnica: se añadirán con Isaac más adelante.
+- **Modo admin** (`planes/admin.js`, cargado en todas las páginas): se activa con `?admin=<clave>` (en el código solo está su SHA-256; la clave la tiene Isaac) y se desactiva con `?admin=off` o desde el propio menú. Muestra un botón flotante "Admin" con las 6 áreas de miembros. No escribir la clave en el repo ni en CLAUDE.md.
+
 ## Agentes
 
 Los subagentes del proyecto viven en `.claude/agents/` (excluido de git): investigador, redactor, revisor, entrenador, nutricionista, disenador-web y editor-video.
