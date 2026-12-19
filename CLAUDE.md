@@ -84,7 +84,7 @@ Una página por plan (`planes/miembros/<plan>.html`, `noindex`) con el programa 
 - Fotos de ejercicios: **free-exercise-db** (dominio público), enlazadas vía jsDelivr por id (`img`); `img:null` = tarjeta sin foto (carrera, caminata, movilidad).
 - Español neutro (teléfono, banana, mantequilla de maní, sin "coger"); se habla de "Isaac", no "your coach".
 - Publicada desde dic 2026 (aprobado por Isaac), pero **sin enlace público**: solo se llega con la URL o por el botón de admin. No es una protección real (web estática, repo público); para clientes de pago hará falta un sistema de membresía. Videos de técnica: se añadirán con Isaac más adelante.
-- **Modo admin** (`planes/admin.js`, cargado en todas las páginas): se activa con `?admin=<clave>` (en el código solo está su SHA-256; la clave la tiene Isaac) y se desactiva con `?admin=off` o desde el propio menú. Muestra un botón flotante "Admin" con las 6 áreas de miembros. No escribir la clave en el repo ni en CLAUDE.md.
+- **Modo admin** (`planes/admin.js`, cargado en todas las páginas): se activa con `#admin=<clave>` (hash, no llega al servidor) (en el código solo está su SHA-256; la clave la tiene Isaac) y se desactiva con `#admin=off` o desde el propio menú. Muestra un botón flotante "Admin" con las 6 áreas de miembros. No escribir la clave en el repo ni en CLAUDE.md.
 
 ## Agentes
 

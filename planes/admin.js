@@ -1,6 +1,6 @@
 /* Modo administrador (solo para Isaac).
-   Se activa abriendo cualquier página con ?admin=<clave> (la clave no está en el código: solo su SHA-256).
-   Se desactiva con ?admin=off. Queda guardado en este navegador (localStorage 'isaac-admin').
+   Se activa abriendo cualquier página con #admin=<clave> (en el hash: no se envía al servidor) (la clave no está en el código: solo su SHA-256).
+   Se desactiva con #admin=off. Queda guardado en este navegador (localStorage 'isaac-admin').
    Muestra un botón flotante con acceso a las 6 áreas de miembros. Los clientes no lo ven. */
 (function(){
   var HASH = '77bf8b7cf6da38aec35a21dc3064f68d2f0b49854e69c8e911ff8d83cba4f417';
@@ -9,7 +9,7 @@
   var base = me ? me.replace(/admin\.js(\?.*)?$/, '') : '';
   var plans = [['fat-loss','Fat Loss'],['mass','Mass'],['get-strong','Get Strong'],['shred','Shred'],['functional','Functional'],['fit-nutrition','Fit Nutrition']];
   function on(){ try { return localStorage.getItem(KEY) === HASH; } catch(e) { return false; } }
-  function cleanUrl(){ var u = new URL(location.href); u.searchParams.delete('admin'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  function cleanUrl(){ history.replaceState(null, '', location.pathname + location.search); }
   function sha(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
   function show(){
     if (document.getElementById('isaac-admin')) return;
@@ -35,7 +35,7 @@
     document.addEventListener('click', function(e){ if (!w.contains(e.target)) { menu.hidden = true; btn.setAttribute('aria-expanded','false'); } });
   }
   function start(){
-    var q = new URLSearchParams(location.search).get('admin');
+    var m = location.hash.match(/^#admin=([^&]*)/); var q = m ? decodeURIComponent(m[1]) : null;
     if (q === 'off') { try { localStorage.removeItem(KEY); } catch(e) {} cleanUrl(); return; }
     if (q && window.crypto && crypto.subtle) {
       sha(q).then(function(h){ if (h === HASH) { try { localStorage.setItem(KEY, HASH); } catch(e) {} show(); } cleanUrl(); });
